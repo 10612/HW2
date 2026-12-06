@@ -86,10 +86,7 @@ public class BigramModel {
         String line;
         String[] words, vocabulary = new String[MAX_VOCABULARY_SIZE];
         while ((line = bufferedReader.readLine()) != null && vocabularyCount < MAX_VOCABULARY_SIZE) {
-            words = line.split(" ");
-            for (int i = 0; i < words.length; i++) {
-                words[i] = normalizeWord(words[i]);
-            }
+            words = getNormalizedWords(line);
             for (String word : words) {
                 if (word != null && !isin(word, vocabulary)) {
                     vocabulary[vocabularyCount] = word;
@@ -107,6 +104,14 @@ public class BigramModel {
             }
         }
         return trimmedVocabulary;
+    }
+
+    private String[] getNormalizedWords(String line) {
+        String[] words = line.split(" ");
+        for (int i = 0; i < words.length; i++) {
+            words[i] = normalizeWord(words[i]);
+        }
+        return words;
     }
 
     private <T> boolean isin(T obj, T[] arr) {
