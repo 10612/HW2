@@ -79,8 +79,44 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        File fromFile = new File(fileName);
+        BufferedReader bufferedReader =
+        new BufferedReader(new FileReader(fromFile));
+        int vocabularyCount = 0;
+        String line;
+        String[] words, vocabulary = new String[MAX_VOCABULARY_SIZE];
+        while ((line = bufferedReader.readLine()) != null && vocabularyCount < MAX_VOCABULARY_SIZE) {
+            words = line.split(" ");
+            for (int i = 0; i < words.length; i++) {
+                words[i] = normalizeWord(words[i]);
+            }
+            for (String word : words) {
+                if (word != null && !isin(word, vocabulary)) {
+                    vocabulary[vocabularyCount] = word;
+                    vocabularyCount++;
+                }
+            }
+        }
+        bufferedReader.close();
+
+        String[] trimmedVocabulary = vocabulary;
+        if (vocabularyCount < MAX_VOCABULARY_SIZE) {
+            trimmedVocabulary = new String[vocabularyCount];
+            for (int i = 0; i < vocabularyCount; i++) {
+                trimmedVocabulary[i] = vocabulary[i];
+            }
+        }
+        return trimmedVocabulary;
+    }
+
+    private <T> boolean isin(T obj, T[] arr) {
+        for (T val : arr) {
+            if (obj.equals(val)) {
+                return true;
+            }
+        }
+        
+        return false;
     }
 
     /*
