@@ -161,7 +161,28 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        File toFile = new File(fileName + VOC_FILE_SUFFIX);
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(toFile));
+        String line;
+        line = mVocabulary.length + " words";
+        bufferedWriter.write(line + System.lineSeparator());
+        for (int i = 0; i < mVocabulary.length; i++) {
+            line = i + "," + mVocabulary[i];
+            bufferedWriter.write(line + System.lineSeparator());
+        }
+        bufferedWriter.close();
+
+        toFile = new File(fileName + COUNTS_FILE_SUFFIX);
+        bufferedWriter = new BufferedWriter(new FileWriter(toFile));
+        for (int y = 0; y < mBigramCounts.length; y++) {
+            for (int x = 0; x < mBigramCounts.length; x++) {
+                if (mBigramCounts[y][x] != 0) {
+                    line = y + "," + x + ":" + mBigramCounts[y][x];
+                    bufferedWriter.write(line + System.lineSeparator());
+                }
+            }
+        }
+        bufferedWriter.close();
     }
 
     /*
