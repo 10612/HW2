@@ -92,7 +92,7 @@ public class BigramModel {
         while ((line = bufferedReader.readLine()) != null && vocabularyCount < MAX_VOCABULARY_SIZE) {
             words = getNormalizedWords(line);
             for (String word : words) {
-                if (word != null && !isin(word, vocabulary)) {
+                if (word != null && !isin(word, vocabulary) && vocabularyCount < MAX_VOCABULARY_SIZE) {
                     vocabulary[vocabularyCount] = word;
                     vocabularyCount++;
                 }
