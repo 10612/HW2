@@ -80,8 +80,7 @@ public class BigramModel {
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
         File fromFile = new File(fileName);
-        BufferedReader bufferedReader =
-        new BufferedReader(new FileReader(fromFile));
+        BufferedReader bufferedReader = new BufferedReader(new FileReader(fromFile));
         int vocabularyCount = 0;
         String line;
         String[] words, vocabulary = new String[MAX_VOCABULARY_SIZE];
