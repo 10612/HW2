@@ -240,13 +240,13 @@ public class BigramModel {
         return false;
         }
 
-        int i1, i2 = findIndex(splitSentence, splitSentence[0]);
+        int i1, i2 = findIndex(mVocabulary, splitSentence[0]);
         if (i2 == -1) {
             return false;
         }
         for (int i = 1; i < splitSentence.length; i++) {
             i1 = i2;
-            i2 = findIndex(splitSentence, splitSentence[i]);
+            i2 = findIndex(mVocabulary, splitSentence[i]);
             if (i2 == -1 || mBigramCounts[i1][i2] == 0) {
                 return false;
             }
